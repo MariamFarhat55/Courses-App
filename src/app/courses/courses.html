@@ -1,0 +1,61 @@
+@if (isLoading) {
+  <div class="text-center mt-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Loading courses...</p>
+  </div>
+} @else {
+  <div class="container mt-4">
+    <div class="row">
+      @for (course of filteredCourses; track course.id) {
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100"
+               [ngClass]="{
+                 'card-full': course.seats === 0,
+                 'card-almost': course.seats <= 2 && course.seats > 0
+               }">
+
+            <img [src]="course.image" class="card-img-top" alt="course image">
+
+            <div class="card-body">
+              <h5 class="card-title">{{ course.title }}</h5>
+              <p class="card-text">👨‍🏫 {{ course.instructor }}</p>
+              <p class="card-text">💰 Original: {{ course.price }} EGP</p>
+              <p class="card-text text-success">🏷️ 10% Off: {{ course.price | discount }} EGP</p>
+              <p class="card-text text-danger">🔥 20% Off: {{ course.price | discount:20 }} EGP</p>
+
+              <p class="card-text"
+                 [ngClass]="{'text-danger fw-bold': course.seats === 0,
+                             'text-warning fw-bold': course.seats <= 2 && course.seats > 0,
+                             'text-success': course.seats > 2}">
+                🪑 Seats: {{ course.seats }}
+              </p>
+
+              @if (course.seats <= 2 && course.seats > 0) {
+                <p class="text-warning fw-bold">⚠️ Almost Full!</p>
+              }
+              @if (course.seats === 0) {
+                <p class="text-danger fw-bold">❌ Course Full</p>
+              }
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-primary w-50"
+                        (click)="register(course)"
+                        [disabled]="course.seats === 0"
+                        appDisableAfterClick>
+                  Register
+                </button>
+                <button class="btn btn-info w-50"
+                        (click)="goToDetails(course.id)">
+                  Details
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

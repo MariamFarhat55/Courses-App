@@ -1,0 +1,17 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <div class="row">
+      <div class="col-md-4">
+        <img [src]="course?.image" class="img-fluid rounded" alt="course image">
+      </div>
+      <div class="col-md-8">
+        <h2>{{ course?.title }}</h2>
+        <p>👨‍🏫 Instructor: <strong>{{ course?.instructor }}</strong></p>
+        <p>💰 Price: <strong>{{ course?.price }} EGP</strong></p>
+        <p>🪑 Seats Available: <strong>{{ course?.seats }}</strong></p>
+        <p>📂 Category: <strong>{{ course?.category }}</strong></p>
+        <a routerLink="/courses" class="btn btn-primary mt-3">← Back to Courses</a>
+      </div>
+    </div>
+  </div>
+</div>

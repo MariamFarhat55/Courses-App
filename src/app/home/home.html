@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">🎓 Welcome to CoursesApp</h2>
+
+  <!-- Dropdown -->
+  <select class="form-select w-25 mb-3" [(ngModel)]="selectedCatId">
+    <option [value]="0">All</option>
+    @for (cat of categories; track cat.id) {
+      <option [value]="+cat.id">{{ cat.name }}</option>
+    }
+  </select>
+
+  <!-- Total Price -->
+  <div class="alert alert-success mb-4">
+    💰 Total Order Price: <strong>{{ total }} EGP</strong>
+  </div>
+
+  <!-- Courses Child Component -->
+  <app-courses
+    [selectedCatId]="selectedCatId"
+    (totalPrice)="total = $event">
+  </app-courses>
+
+</div>

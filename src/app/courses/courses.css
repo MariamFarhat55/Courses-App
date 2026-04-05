@@ -1,0 +1,29 @@
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-img-top {
+  height: 180px;
+  width: 100%;
+  object-fit: contain;
+  /* بدل cover عشان متقطعش */
+  object-position: center;
+  background-color: #f8f9fa;
+  /* خلفية لو الصورة مش بتملا */
+  padding: 10px;
+}
+
+.card-full {
+  background-color: #ffcccc !important;
+}
+
+
+.card-almost {
+  background-color: #fff3cd !important;
+}

@@ -1,0 +1,63 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="mb-4">➕ Insert New Course</h2>
+
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" class="form-control"
+             [(ngModel)]="newCourse.title"
+             name="title"
+             placeholder="Enter course title">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Instructor</label>
+      <input type="text" class="form-control"
+             [(ngModel)]="newCourse.instructor"
+             name="instructor"
+             placeholder="Enter instructor name">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Price</label>
+      <input type="number" class="form-control"
+             [(ngModel)]="newCourse.price"
+             name="price"
+             placeholder="Enter price">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Seats</label>
+      <input type="number" class="form-control"
+             [(ngModel)]="newCourse.seats"
+             name="seats"
+             placeholder="Enter number of seats">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Image URL</label>
+      <input type="text" class="form-control"
+             [(ngModel)]="newCourse.image"
+             name="image"
+             placeholder="Enter image URL">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <select class="form-select"
+              [(ngModel)]="newCourse.catId"
+              name="catId">
+        <option [value]="0">Select Category</option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn btn-success w-100"
+            (click)="onSubmit()">
+      ➕ Add Course
+    </button>
+
+  </div>
+</div>
